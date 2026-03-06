@@ -1,0 +1,4 @@
+-- database: ./data.db
+
+SELECT * FROM prizes;
+SELECT users.user_name, COUNT(winners.prize_id) AS prize_count FROM winners JOIN users ON winners.user_id = users.user_id GROUP BY winners.user_id ORDER BY prize_count DESC LIMIT 10;
